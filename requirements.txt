@@ -1,0 +1,7 @@
+flask
+flask-cors
+pdfplumber
+python-docx
+scikit-learn
+nltk
+google-generativeai

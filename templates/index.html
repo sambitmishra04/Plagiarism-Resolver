@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plagiarism Detector — AI-Powered Document Analysis</title>
+  <meta name="description" content="Upload any PDF or Word document and instantly detect plagiarism with AI-powered sentence-level analysis and rewrite suggestions." />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<!-- Background effects -->
+<div class="bg-grid"></div>
+<div class="bg-glow bg-glow-1"></div>
+<div class="bg-glow bg-glow-2"></div>
+
+<!-- Loading Overlay -->
+<div id="loading-overlay">
+  <div class="spinner"></div>
+  <div class="loading-text">Analysing your document<span class="loading-dots"></span></div>
+</div>
+
+<div class="app-container">
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <div class="logo-icon">🔍</div>
+      <div class="logo-text">
+        <h1>Plagiarism Detector</h1>
+        <span>AI-Powered Document Analysis</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="header-badge">v1.0 · Corpus + NLP</div>
+      <button id="theme-toggle" class="theme-btn" title="Toggle light/dark mode">🌙</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h2>Detect Plagiarism.<br/>Rewrite with Confidence.</h2>
+    <p>Upload any PDF or Word document. We'll analyse every sentence, highlight similarity levels, and suggest original rewrites — instantly.</p>
+  </section>
+
+  <!-- Upload Section -->
+  <section class="upload-section">
+    <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Upload document">
+      <div class="dropzone-icon">📄</div>
+      <h3>Drop your document here</h3>
+      <p>or click to browse files from your computer</p>
+      <div class="file-types">
+        <span class="file-type-badge">PDF</span>
+        <span class="file-type-badge">DOCX</span>
+        <span class="file-type-badge">DOC</span>
+      </div>
+      <input type="file" id="file-input" accept=".pdf,.docx,.doc" />
+    </div>
+
+    <!-- File selected banner -->
+    <div class="file-selected-banner" id="file-banner">
+      <span class="file-icon">📎</span>
+      <div class="file-info">
+        <div class="file-name" id="file-name"></div>
+        <div class="file-size" id="file-size"></div>
+      </div>
+      <button class="remove-file" id="remove-file" title="Remove file">✕</button>
+    </div>
+
+    <!-- Error Banner -->
+    <div class="error-banner" id="error-banner"></div>
+
+    <button class="btn-analyze" id="analyze-btn" disabled>
+      🔍 &nbsp;Analyse Document
+    </button>
+  </section>
+
+  <!-- Results Section -->
+  <section id="results-section">
+
+    <!-- Summary Card -->
+    <div class="summary-card">
+      <div class="summary-left">
+        <h3>Document</h3>
+        <div class="filename" id="result-filename"></div>
+        <div class="sentence-count" id="result-sentences"></div>
+      </div>
+
+      <div class="overall-score-ring">
+        <div class="score-ring">
+          <svg width="120" height="120" viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="48" />
+            <circle class="ring-fill" id="score-ring-fill" cx="60" cy="60" r="48" />
+          </svg>
+          <div class="score-text">
+            <span class="score-number" id="overall-score-number">0%</span>
+            <span class="score-pct">plagiarism</span>
+          </div>
+        </div>
+        <div class="overall-label" id="overall-label">Analysing…</div>
+      </div>
+
+      <div>
+        <div style="font-size:0.78rem;font-weight:500;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px;">Similarity Legend</div>
+        <div class="legend-grid">
+          <div class="legend-item">
+            <span class="legend-dot" style="background:#00c853"></span>
+            <div><strong>&lt; 10%</strong><br/><span>Mostly Original</span></div>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background:#f5c518"></span>
+            <div><strong>10–15%</strong><br/><span>Maybe Plagiarized</span></div>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background:#ff8800"></span>
+            <div><strong>15–20%</strong><br/><span>High Chance</span></div>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background:#ff4444"></span>
+            <div><strong>&gt; 20%</strong><br/><span>Critical Plagiarized</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Document Viewer -->
+    <div class="document-header">
+      <h3>📃 Analysed Document</h3>
+      <span class="hint">Hover a highlighted sentence to see its score · Click to get a rewrite suggestion</span>
+    </div>
+    <div class="document-viewer" id="doc-viewer"></div>
+
+  </section>
+
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
